@@ -8,7 +8,7 @@ export const FormStep3 = () => {
     const navigate = useNavigate()
     const { state, dispatch } = useForm();
     const handleNextStep = () => {
-        if(state.email !== "" && state.github !== ""){
+        if(state.email.trim() !== "" && state.github.trim() !== ""){
             navigate("/step4")
         } else{
             alert("Preencha os Dados")

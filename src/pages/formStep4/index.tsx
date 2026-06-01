@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { Theme } from "../../components/Theme"
 import * as C from "./styles"
 import { useForm, FormActions } from "../../contexts/FormContext"
@@ -8,7 +8,7 @@ export const FormStep4 = () => {
     const navigate = useNavigate()
     const { state, dispatch } = useForm();
     const handleNextStep = () => {
-        if(state.github !== "" && state.email !== ""){
+        if(state.github.trim() !== "" && state.email.trim() !== ""){
             console.log(state)
         } else{
             navigate("/step3")
@@ -43,7 +43,7 @@ export const FormStep4 = () => {
                 <h5>{state.email}</h5>
                 <p>github</p>
                 <h5>{state.github}</h5>
-
+                <Link to={"/step3"} className="backButton">Voltar</Link>
                 <button onClick={handleNextStep}>Finalizar</button>
             </C.Container>
         </Theme>

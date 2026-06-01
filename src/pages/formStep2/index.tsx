@@ -17,7 +17,7 @@ export const FormStep2 = () => {
 
 
     const handleNextStep = () => {
-        if(state.name !== ""){
+        if(state.name.trim() !== ""){
             navigate("/step3")
         } else {
             alert("Preencha o Dados.")
